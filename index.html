@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SariPOS: Free POS app for sari-sari stores</title>
+<meta name="description" content="Download SariPOS: free point-of-sale for sari-sari stores. Barcode scanning, utang list, inventory and real profit. Works offline, no ads.">
+<meta property="og:title" content="SariPOS: Free POS for sari-sari stores">
+<meta property="og:description" content="Scan barcodes with your phone, track utang, know your real profit. Free, offline, no ads.">
+<meta property="og:image" content="https://jaimeganiban20-oss.github.io/saripos/poster.jpg">
+<meta name="theme-color" content="#0E7A5F">
+<style>
+  :root{--brand:#0E7A5F;--brand2:#0A5A46;--soft:#BFEBDB;--bg:#F8F6F1;--ink:#1B1C1A;--muted:#5d625a;--gold:#F4B400;--card:#fff;--red:#C62828}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:18px}
+  header{background:linear-gradient(160deg,#14946f,#0E7A5F 50%,#07483a);color:#fff;text-align:center;padding:30px 18px 70px}
+  .logo{width:84px;height:84px;border-radius:22px;background:#fff;display:inline-block}
+  h1{font-size:40px;margin:10px 0 4px;letter-spacing:-.5px}
+  header p{margin:0 auto;max-width:460px;font-size:19px;opacity:.95}
+  .chips{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .chips span{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+  main{max-width:560px;margin:-50px auto 0;padding:0 14px 40px}
+  .card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.08);margin-bottom:16px}
+  .dl{display:block;text-align:center;background:var(--gold);color:#1b1c1a;text-decoration:none;font-weight:900;font-size:26px;padding:22px 16px;border-radius:20px;box-shadow:0 8px 0 #c48f00;margin:4px 0 12px}
+  .dl:active{transform:translateY(4px);box-shadow:0 4px 0 #c48f00}
+  .meta{text-align:center;color:var(--muted);font-size:15px}
+  h2{font-size:23px;margin:0 0 12px}
+  .step{display:flex;gap:14px;align-items:flex-start;margin:18px 0}
+  .num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .step b{font-size:19px}
+  /* mock phone dialogs */
+  .mock{margin-top:10px;background:#2b2b2b;border-radius:22px;padding:14px}
+  .dlg{background:#fff;border-radius:18px;padding:16px 16px 10px;font-size:15px;color:#222}
+  .dlg .t{font-weight:700;font-size:16px;margin-bottom:6px}
+  .dlg .btns{display:flex;justify-content:flex-end;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dlg .btns span{padding:8px 12px;border-radius:999px;color:#1a5fb4;font-weight:700}
+  .tap{position:relative;background:#fff3c4;outline:3px solid var(--gold);animation:pulse 1.2s infinite}
+  .tap::after{content:"👆 I-tap ito";position:absolute;right:-6px;top:100%;margin-top:6px;background:var(--gold);color:#1b1c1a;font-size:13px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  @keyframes pulse{50%{outline-color:#ffde74}}
+  .toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 4px}
+  .sw{width:46px;height:26px;border-radius:13px;background:var(--brand);position:relative}
+  .sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+  .note{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:16px}
+  video{width:100%;border-radius:18px;display:block;background:#000}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .feat div{background:var(--bg);border-radius:16px;padding:12px;font-size:15px}
+  .feat b{display:block;font-size:16px}
+  .qr{text-align:center}
+  .qr img{width:220px;height:220px}
+  details{border-top:1px solid #e4e2dc;padding:12px 0}
+  summary{font-weight:700;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:6px 16px 30px}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 108 108"><rect width="108" height="108" rx="26" fill="#fff"/><path fill="#F4B400" d="M30,36h48l4,10H26z"/><path fill="#0E7A5F" d="M38,36h8l-1,10h-8zM54,36h8l1,10h-8z"/><path fill="#E8F5EF" d="M30,48h48v26H30z"/><path fill="#0E7A5F" d="M36,54h2v14h-2zM40,54h1v14h-1zM43,54h3v14h-3zM48,54h1v14h-1zM51,54h2v14h-2zM55,54h1v14h-1zM58,54h3v14h-3zM63,54h1v14h-1zM66,54h2v14h-2zM70,54h1v14h-1z"/></svg>
+  <h1>SariPOS</h1>
+  <p>Libreng POS app para sa sari-sari store. Scan, benta, utang, at tunay na kita, lahat sa cellphone mo.</p>
+  <div class="chips"><span>Libre</span><span>Walang ads</span><span>Gumagana kahit offline</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <a class="dl" id="dl" href="https://github.com/jaimeganiban20-oss/saripos/releases/latest/download/SariPOS.apk">⬇ I-DOWNLOAD ANG SARIPOS</a>
+    <div class="meta">Para sa Android 8.0 pataas · <span id="size">mga 12 MB</span> · Version <span id="ver">1.2.1</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Paano i-install (3 madaling hakbang)</h2>
+    <p class="meta" style="text-align:left;margin:0">Normal lang ang mga babalang ito dahil wala pa sa Play Store ang app. Iba-iba ang itsura sa bawat cellphone, pero pareho ang pipindutin.</p>
+
+    <div class="step"><div class="num">1</div><div style="flex:1">
+      <b>Pindutin ang dilaw na button sa itaas.</b> Kapag nagtanong ang Chrome, pindutin ang <b>“Download anyway”</b>.
+      <div class="mock"><div class="dlg"><div class="t">File might be harmful</div>Do you want to download SariPOS.apk anyway?<div class="btns"><span>Cancel</span><span class="tap">Download anyway</span></div></div></div>
+    </div></div>
+
+    <div class="step"><div class="num">2</div><div style="flex:1">
+      <b>Buksan ang na-download na file</b> (pindutin ang <b>“Open”</b>). Kung sabihing bawal mag-install, pindutin ang <b>Settings</b>, at i-ON ang <b>“Allow from this source”</b>, saka bumalik.
+      <div class="mock"><div class="dlg"><div class="t">Chrome</div>For your security, your phone currently isn't allowed to install unknown apps from this source.<div class="btns"><span>Cancel</span><span class="tap">Settings</span></div></div>
+      <div class="dlg" style="margin-top:28px"><div class="t">Install unknown apps</div><div class="toggle"><span>Allow from this source</span><div class="sw"></div></div></div></div>
+    </div></div>
+
+    <div class="step"><div class="num">3</div><div style="flex:1">
+      <b>Pindutin ang “Install”.</b> Kung lumabas ang Play Protect, pindutin ang <b>“More details”</b> at <b>“Install anyway”</b>.
+      <div class="mock"><div class="dlg"><div class="t">SariPOS</div>Do you want to install this app?<div class="btns"><span>Cancel</span><span class="tap">Install</span></div></div>
+      <div class="dlg" style="margin-top:28px"><div class="t">Play Protect</div>Play Protect doesn't recognize this app's developer.<div class="btns"><span>OK</span><span class="tap">Install anyway</span></div></div></div>
+    </div></div>
+
+    <div class="note">✅ Tapos na! Hanapin ang <b>SariPOS</b> icon sa phone mo at buksan. Sa unang scan, pindutin ang <b>Allow</b> para magamit ang camera.</div>
+  </section>
+
+  <section class="card">
+    <h2>Panoorin: SariPOS sa loob ng 1 minuto</h2>
+    <video src="promo.mp4" poster="poster.jpg" controls playsinline preload="none"></video>
+  </section>
+
+  <section class="card">
+    <h2>Ano ang kaya ng SariPOS?</h2>
+    <div class="feat">
+      <div><b>📷 Scan ng barcode</b>Camera ng phone mo ang scanner</div>
+      <div><b>🧾 Benta at sukli</b>Kusang kinukuwenta ang sukli</div>
+      <div><b>📒 Listahan ng utang</b>Bayad-later, partial, paalala sa SMS</div>
+      <div><b>📦 Stock at paninda</b>Alerto kapag paubos na</div>
+      <div><b>📈 Tunay na kita</b>Benta, puhunan, gastos, net income</div>
+      <div><b>🔒 Offline at ligtas</b>Nasa phone mo lang ang data</div>
+    </div>
+  </section>
+
+  <section class="card qr">
+    <h2>I-share sa ibang tindahan</h2>
+    <img src="qr.png" alt="QR code to this download page" width="220" height="220">
+    <p class="meta">Ipa-scan ang QR code na ito para mapunta sa page na ito.</p>
+    <button id="share" style="border:0;background:var(--brand);color:#fff;font-weight:800;font-size:18px;border-radius:14px;padding:12px 20px">Ibahagi ang link</button>
+  </section>
+
+  <section class="card">
+    <h2>Mga tanong</h2>
+    <details><summary>Ligtas ba ito? Bakit may babala?</summary><p>Oo. Lumalabas ang babala sa lahat ng app na hindi galing sa Play Store. Walang ads ang SariPOS, hindi ito humihingi ng internet, at nasa phone mo lang ang lahat ng data mo.</p></details>
+    <details><summary>May bayad ba?</summary><p>Wala. Libre ang lahat ng features. Kung nakatulong sa tindahan mo, puwede kang <a href="https://jaimeganiban20-oss.github.io/saripos-tip/">magbigay ng maliit na tip</a> para sa developer.</p></details>
+    <details><summary>Paano mag-update?</summary><p>Bumalik sa page na ito at i-download ulit. I-install lang sa ibabaw ng luma, hindi mawawala ang data mo.</p></details>
+    <details><summary>Paano kung masira o mawala ang phone ko?</summary><p>Sa app, pumunta sa <b>Settings → Back up</b> at i-save ang backup file sa Google Drive o ibang lugar. Gamitin ang <b>Restore</b> sa bagong phone.</p></details>
+  </section>
+</main>
+<footer>SariPOS · Gawa sa Isabela, Philippines 💚</footer>
+<script>
+  document.getElementById('share').onclick = () => {
+    const d = {title:'SariPOS', text:'Libreng POS app para sa sari-sari store:', url:location.href};
+    if (navigator.share) navigator.share(d).catch(()=>{}); else { navigator.clipboard?.writeText(location.href); alert('Link copied!'); }
+  };
+</script>
+</body>
+</html>
